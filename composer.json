@@ -1,0 +1,32 @@
+{
+    "name": "codiblenet/mail-reacher-php",
+    "description": "PHP SDK for the Mail Reacher API.",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "MailReacher\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MailReacher\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.1",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.8",
+        "guzzlehttp/psr7": "^2.6",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
