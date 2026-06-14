@@ -1,6 +1,6 @@
 # Mail Reacher PHP SDK
 
-PHP SDK for the Mail Reacher API.
+Official PHP SDK for the Mail Reacher API. It lets plain PHP, Symfony, Laravel jobs, workers and command-line scripts send transactional email through a Mail Reacher environment key.
 
 ## Installation
 
@@ -25,6 +25,20 @@ $response = $client->emails()->send([
     'metadata' => ['source' => 'app'],
 ]);
 ```
+
+`MAILREACHER_API_KEY` is the only required Mail Reacher environment variable. Test keys simulate delivery in Mail Reacher; live keys send through the provider configured for the environment.
+
+## Laravel
+
+For Laravel applications that already use `Mail`, `Mailable` or notifications, use the transport package instead:
+
+```bash
+composer require codiblenet/laravel-mail-reacher
+```
+
+## Publishing
+
+This repository is intended to be published on Packagist as `codiblenet/mail-reacher-php` and versioned with GitHub releases/tags such as `v0.1.0`.
 
 ## Testing
 
