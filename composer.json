@@ -1,6 +1,6 @@
 {
     "name": "codiblenet/mail-reacher-php",
-    "description": "PHP SDK for the Mail Reacher API.",
+    "description": "Official PHP SDK for the Mail Reacher API.",
     "type": "library",
     "license": "MIT",
     "autoload": {
@@ -28,5 +28,22 @@
         "test": "phpunit"
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "keywords": [
+        "mail-reacher",
+        "email",
+        "transactional-email",
+        "sdk",
+        "api"
+    ],
+    "homepage": "https://mail-reacher.com/docs",
+    "support": {
+        "issues": "https://github.com/CodibleNet/mail-reacher-php/issues",
+        "source": "https://github.com/CodibleNet/mail-reacher-php"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    }
 }
