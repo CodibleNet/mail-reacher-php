@@ -65,6 +65,49 @@ class ClientTest extends TestCase
         ], $payload);
     }
 
+    public function test_it_preserves_the_simulation_guard_and_returns_the_preview_status(): void
+    {
+        $httpClient = new FakeHttpClient([
+            new Response(201, [], '{"data":{"status":"simulated"}}'),
+        ]);
+        $client = new Client(apiKey: 'example', httpClient: $httpClient);
+
+        $response = $client->emails()->send([
+            'expected_mode' => 'simulation',
+            'to' => 'ada@example.com',
+            'from_email' => 'hello@example.com',
+            'subject' => 'Welcome to Sunday Post',
+            'html' => '<h1>Welcome, Ada!</h1>',
+        ]);
+
+        $request = $httpClient->lastRequest();
+        self::assertNotNull($request);
+        $payload = json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame('simulation', $payload['expected_mode']);
+        self::assertSame('simulated', $response['data']['status']);
+    }
+
+    public function test_it_reports_a_provider_conflict_without_retrying_a_live_send(): void
+    {
+        $httpClient = new FakeHttpClient([
+            new Response(409, [], '{"error":"simulation_required"}'),
+        ]);
+        $client = new Client(apiKey: 'example', httpClient: $httpClient);
+
+        try {
+            $client->emails()->send([
+                'expected_mode' => 'simulation',
+                'to' => 'ada@example.com',
+                'subject' => 'Welcome to Sunday Post',
+                'html' => '<h1>Welcome, Ada!</h1>',
+            ]);
+            self::fail('Expected a simulation conflict.');
+        } catch (ApiException $exception) {
+            self::assertSame(409, $exception->statusCode());
+            self::assertSame('simulation_required', $exception->payload()['error']);
+        }
+    }
+
     public function test_it_throws_api_exception_for_non_successful_responses(): void
     {
         $httpClient = new FakeHttpClient([

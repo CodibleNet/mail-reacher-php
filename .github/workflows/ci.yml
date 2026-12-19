@@ -5,19 +5,35 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
+    name: PHP ${{ matrix.php }} / PSR-7 ${{ matrix.psr7 }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.1', '8.2', '8.3']
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        psr7: ['2.*']
+        include:
+          - php: '8.4'
+            psr7: '1.1.*'
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
+          tools: composer:v2
           coverage: none
-      - uses: ramsey/composer-install@v3
       - run: composer validate --strict --no-check-lock
+      - run: composer update --with "psr/http-message:${{ matrix.psr7 }}" --prefer-dist --no-interaction --no-progress
+      - run: composer audit --locked
       - run: composer test
+      - name: Check that the default client works without dev dependencies
+        run: |
+          composer install --no-dev --no-interaction --no-progress
+          php -r 'require "vendor/autoload.php"; (new MailReacher\Client("local-test"))->emails();'
